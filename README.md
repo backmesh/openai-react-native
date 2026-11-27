@@ -3,7 +3,7 @@
 The goal of this library is to use [React Native SSE](https://github.com/binaryminds/react-native-sse) and [Expo FileSystem](https://docs.expo.dev/versions/latest/sdk/filesystem/) instead of polyfills to support calling the OpenAI API directly from React Native with streaming and file upload support. The package uses the same types and API as the [OpenAI Node SDK](https://github.com/openai/openai-node) wherever possible.
 
 > [!CAUTION]
-> You should never expose any secrets in the bundle of a web or mobile app. The correct usage of this client package is with a backend that proxies the OpenAI call while making sure access is secured. The `baseURL` parameter for this OpenAI client is thus mandatory. If you set the baseURL to https://api.openai.com/v1, you are basically exposing your OpenAI API key on the internet! This example in this repo uses [Backmesh](https://backmesh.com).
+> You should never expose any secrets in the bundle of a web or mobile app. The correct usage of this client package is with a backend that proxies the OpenAI call while making sure access is secured. The `baseURL` parameter for this OpenAI client is thus mandatory. If you set the baseURL to https://api.openai.com/v1, you are basically exposing your OpenAI API key on the internet!
 
 ### Contributions and Feature Requests
 
@@ -24,8 +24,8 @@ import OpenAI from 'openai-react-native';
 
 const client = new OpenAI({
   baseURL:
-    'https://edge.backmesh.com/v1/proxy/PyHU4LvcdsQ4gm2xeniAFhMyuDl2/yWo35DdTROVMT52N0qs4/',
-  // The backmesh proxy uses your auth provider's JWT to authorize access
+    'https://your-proxy.example.com/v1/',
+  // Your proxy checks your auth provider's JWT to authorize access
   apiKey: supabase.auth.session().access_token,
 });
 ```
